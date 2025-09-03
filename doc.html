@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediVerify - AI Prescription Checker</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --medical-blue: #0a4d8c;
+            --medical-green: #2a9d8f;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f0f7ff;
+            color: var(--dark-color);
+            padding-top: 20px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--medical-blue) !important;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #0a4d8c, #2a9d8f);
+            color: white;
+            padding: 40px 0;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .hero-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .upload-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px dashed #cfe2ff;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-container:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .file-input-label {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            background-color: var(--light-color);
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .file-input-label:hover {
+            background-color: #e9ecef;
+        }
+        
+        .btn-primary {
+            background-color: var(--medical-blue);
+            border-color: var(--medical-blue);
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 8px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #083d75;
+            border-color: #083d75;
+        }
+        
+        .results-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .result-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .result-card-header {
+            background-color: var(--light-color);
+            border-bottom: 1px solid #dee2e6;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+        
+        .status-safe {
+            background-color: rgba(25, 135, 84, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .status-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .status-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .status-unknown {
+            background-color: rgba(108, 117, 125, 0.1);
+            color: var(--secondary-color);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,.05);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--medical-blue);
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background-color: var(--medical-blue);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--light-color);
+            color: var(--medical-blue);
+            font-weight: 600;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0,0,0,.125);
+        }
+        
+        .drug-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .drug-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--medical-blue);
+            font-size: 1.5rem;
+        }
+        
+        .drug-details h5 {
+            margin-bottom: 5px;
+        }
+        
+        .drug-details p {
+            margin-bottom: 0;
+            color: var(--secondary-color);
+        }
+        
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            vertical-align: text-bottom;
+            border: 0.25em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border .75s linear infinite;
+        }
+        
+        @keyframes spinner-border {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-pills me-2"></i>MediVerify
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">AI-Powered Prescription Verification</h1>
+            <p class="hero-subtitle">Upload a prescription image to verify drug safety, dosage accuracy, and potential contraindications</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Upload Section -->
+        <div class="upload-container">
+            <div class="text-center mb-4">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Upload Prescription Image</h3>
+                <p class="text-muted">Supported formats: JPG, PNG, GIF, BMP (Max 16MB)</p>
+            </div>
+            
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="mb-4">
+                    <label for="file-upload" class="file-input-label">
+                        <i class="fas fa-file-image me-2"></i>
+                        <span id="file-name">Choose a file...</span>
+                        <input type="file" id="file-upload" accept="image/*" style="display: none;" required>
+                    </label>
+                </div>
+                
+                <div class="d-grid gap-2 col-lg-6 mx-auto">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search me-2"></i>Analyze Prescription
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container d-none" id="progress-container">
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Processing your prescription...</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                         role="progressbar" style="width: 0%" id="progress-bar"></div>
+                </div>
+            </div>
+            
+            <!-- Loading and Error Messages -->
+            <div class="mt-4 text-center">
+                <div id="loading" class="d-none">
+                    <div class="loading-spinner"></div>
+                    <p class="mt-2">Analyzing your prescription. This may take up to 60 seconds...</p>
+                </div>
+                <div id="error-message" class="alert alert-danger alert-custom d-none mt-3" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <span id="error-text"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div id="results" class="results-container d-none">
+            <div class="text-center mb-4">
+                <h3>Prescription Analysis Results</h3>
+                <p class="text-muted">Detailed verification report for your prescription</p>
+            </div>
+            
+            <!-- Status Summary -->
+            <div class="result-card mb-4" id="status-summary">
+                <div class="result-card-header">
+                    <i class="fas fa-clipboard-check me-2"></i>Verification Status
+                </div>
+                <div class="card-body">
+                    <div id="verification-status" class="p-3 rounded text-center fw-bold"></div>
+                </div>
+            </div>
+            
+            <!-- Extracted Information -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <i class="fas fa-file-medical me-2"></i>Extracted Information
+                </div>
+                <div class="card-body">
+                    <div id="drug-info-container" class="mb-3"></div>
+                    <div class="accordion" id="extractedAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingExtracted">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtracted">
+                                    Detailed Extraction Results
+                                </button>
+                            </h2>
+                            <div id="collapseExtracted" class="accordion-collapse collapse show" data-bs-parent="#extractedAccordion">
+                                <div class="accordion-body">
+                                    <pre id="extracted-data" class="bg-light p-3 rounded"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verification Report -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <i class="fas fa-shield-alt me-2"></i>Verification Report
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="verificationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSafety">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSafety">
+                                    Safety Check
+                                </button>
+                            </h2>
+                            <div id="collapseSafety" class="accordion-collapse collapse" data-bs-parent="#verificationAccordion">
+                                <div class="accordion-body">
+                                    <div id="safety-check"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingDosage">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDosage">
+                                    Dosage Verification
+                                </button>
+                            </h2>
+                            <div id="collapseDosage" class="accordion-collapse collapse" data-bs-parent="#verificationAccordion">
+                                <div class="accordion-body">
+                                    <div id="dosage-check"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingContraindications">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContraindications">
+                                    Contraindication Check
+                                </button>
+                            </h2>
+                            <div id="collapseContraindications" class="accordion-collapse collapse" data-bs-parent="#verificationAccordion">
+                                <div class="accordion-body">
+                                    <div id="contraindication-check"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFullReport">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFullReport">
+                                    Full Report (JSON)
+                                </button>
+                            </h2>
+                            <div id="collapseFullReport" class="accordion-collapse collapse" data-bs-parent="#verificationAccordion">
+                                <div class="accordion-body">
+                                    <pre id="verification-report" class="bg-light p-3 rounded"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                <button class="btn btn-outline-secondary" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i> Print Report
+                </button>
+                <button class="btn btn-primary" onclick="resetForm()">
+                    <i class="fas fa-redo me-2"></i> Analyze Another
+                </button>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="row mb-5" id="features">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h4 class="feature-title">Multilingual Support</h4>
+                    <p>Translate prescriptions from multiple languages into English for accurate analysis</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="feature-title">Safety Verification</h4>
+                    <p>Check for drug interactions, allergies, and patient-specific contraindications</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <h4 class="feature-title">Dosage Validation</h4>
+                    <p>Verify recommended dosages based on patient age, weight, and medical history</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>MediVerify</h5>
+                    <p>AI-powered prescription verification system for improved patient safety.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Disclaimer</h5>
+                    <p>This is a demonstration tool. Always consult with a healthcare professional before making medical decisions.</p>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p>&copy; 2023 MediVerify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadForm = document.getElementById('upload-form');
+            const fileInput = document.getElementById('file-upload');
+            const fileName = document.getElementById('file-name');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const resultsContainer = document.getElementById('results');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercent = document.getElementById('progress-percent');
+            
+            // File input change handler
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileName.textContent = this.files[0].name;
+                } else {
+                    fileName.textContent = 'Choose a file...';
+                }
+            });
+            
+            // Form submission handler
+            uploadForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const file = fileInput.files[0];
+                
+                if (!file) {
+                    showError('Please select a file');
+                    return;
+                }
+                
+                // Show progress bar
+                progressContainer.classList.remove('d-none');
+                progressBar.style.width = '0%';
+                progressPercent.textContent = '0%';
+                
+                // Simulate progress updates
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 10;
+                    progressBar.style.width = progress + '%';
+                    progressPercent.textContent = progress + '%';
+                    
+                    if (progress >= 90) {
+                        clearInterval(interval);
+                    }
+                }, 500);
+                
+                // Show loading spinner
+                loading.classList.remove('d-none');
+                errorMessage.classList.add('d-none');
+                resultsContainer.classList.add('d-none');
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(err => { throw err; });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Complete progress bar
+                    progressBar.style.width = '100%';
+                    progressPercent.textContent = '100%';
+                    
+                    // Hide progress bar after a delay
+                    setTimeout(() => {
+                        progressContainer.classList.add('d-none');
+                    }, 1000);
+                    
+                    // Display results
+                    displayResults(data);
+                    resultsContainer.classList.remove('d-none');
+                    
+                    // Scroll to results
+                    resultsContainer.scrollIntoView({ behavior: 'smooth' });
+                })
+                .catch(error => {
+                    clearInterval(interval);
+                    progressContainer.classList.add('d-none');
+                    showError(error.error || 'An error occurred during processing');
+                })
+                .finally(() => {
+                    loading.classList.add('d-none');
+                });
+            });
+            
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.remove('d-none');
+            }
+            
+            function displayResults(data) {
+                // Display verification status
+                const statusElement = document.getElementById('verification-status');
+                const report = data.verification_report;
+                
+                if (report.overall_status === 'SAFE') {
+                    statusElement.className = 'p-3 rounded text-center fw-bold status-safe';
+                    statusElement.innerHTML = '<i class="fas fa-check-circle me-2"></i>SAFE - No issues detected';
+                } else if (report.overall_status === 'REQUIRES_REVIEW') {
+                    statusElement.className = 'p-3 rounded text-center fw-bold status-warning';
+                    statusElement.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>REQUIRES REVIEW - Potential issues detected';
+                } else if (report.overall_status === 'DANGEROUS') {
+                    statusElement.className = 'p-3 rounded text-center fw-bold status-danger';
+                    statusElement.innerHTML = '<i class="fas fa-times-circle me-2"></i>DANGEROUS - Serious contraindications detected';
+                } else {
+                    statusElement.className = 'p-3 rounded text-center fw-bold status-unknown';
+                    statusElement.innerHTML = '<i class="fas fa-question-circle me-2"></i>UNKNOWN - Unable to verify';
+                }
+                
+                // Display drug information
+                const drugInfoContainer = document.getElementById('drug-info-container');
+                const drugName = data.extracted_data.drug_name || 'Unknown';
+                const dosage = data.extracted_data.dosage || 'Unknown';
+                const frequency = data.extracted_data.frequency || 'Unknown';
+                
+                drugInfoContainer.innerHTML = `
+                    <div class="drug-info">
+                        <div class="drug-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="drug-details">
+                            <h5>${drugName}</h5>
+                            <p>${dosage} • ${frequency}</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Display extracted data
+                document.getElementById('extracted-data').textContent = JSON.stringify(data.extracted_data, null, 2);
+                
+                // Display verification report sections
+                document.getElementById('safety-check').textContent = 
+                    JSON.stringify(report.safety_check, null, 2);
+                document.getElementById('dosage-check').textContent = 
+                    JSON.stringify(report.dosage_check, null, 2);
+                document.getElementById('contraindication-check').textContent = 
+                    JSON.stringify(report.contraindication_check, null, 2);
+                document.getElementById('verification-report').textContent = 
+                    JSON.stringify(report, null, 2);
+            }
+            
+            // Reset form function
+            window.resetForm = function() {
+                uploadForm.reset();
+                fileName.textContent = 'Choose a file...';
+                resultsContainer.classList.add('d-none');
+                errorMessage.classList.add('d-none');
+                progressContainer.classList.add('d-none');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+        });
+    </script>
+</body>
+</html>
